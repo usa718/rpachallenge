@@ -22,16 +22,21 @@ public class RPAChallenge{
         driver.get("https://rpachallenge.com");
         Thread.sleep(5000);
 
-        
         driver.findElement(
         	    By.xpath("//label[text()='Company Name']/following-sibling::input")).sendKeys("Khan LLC");
         WebElement companyNameField = driver.findElement(
         	    By.xpath("//label[contains(text(),'Company Name')]/following::input[1]"));
 
-        	String actualValue = companyNameField.getAttribute("value");
+        	String actualCompany = companyNameField.getAttribute("value");
 
-        	Assert.assertEquals(actualValue, "Khan LLC",
-        	        "Company Name is incorrect");
+        	System.out.println("Company Name = " + actualCompany);
+
+        	Assert.assertEquals(
+        	        actualCompany,
+        	        "Khan LLC",
+        	        "Company Name verification failed");
+        	
+        	
         
 
        // driver.findElement(By.xpath("//*[@id=\"twotabsearchtextbox\"]"))
