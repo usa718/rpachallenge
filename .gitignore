@@ -1,0 +1,17 @@
+# Maven
+target/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# TestNG
+test-output/
+
+# Logs
+*.log
+
+# OS Files
+Thumbs.db
+.DS_Store
