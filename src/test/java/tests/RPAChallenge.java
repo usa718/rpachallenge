@@ -14,9 +14,9 @@ public class RPAChallenge{
     public static void main(String[] args) throws InterruptedException {
 
         WebDriverManager.chromedriver().setup();
-
+        System.out.println("Before browser");
         WebDriver driver = new ChromeDriver();
-
+        System.out.println("After browser");
         driver.manage().window().maximize();
 
         driver.get("https://rpachallenge.com");
@@ -29,6 +29,8 @@ public class RPAChallenge{
 
         	String actualCompany = companyNameField.getAttribute("value");
 
+        	System.out.println("Before assertion");
+        	System.out.println(System.getenv("SESSIONNAME"));
         	System.out.println("Company Name = " + actualCompany);
 
         	Assert.assertEquals(
@@ -37,19 +39,19 @@ public class RPAChallenge{
         	        "Company Name verification failed");
         	
         	
-        
+        	System.out.println("After assertion");
 
        // driver.findElement(By.xpath("//*[@id=\"twotabsearchtextbox\"]"))
        //       .sendKeys(Keys.ENTER);
 
         Thread.sleep(5000);
         
-        System.out.println(driver.getTitle());
+        //System.out.println(driver.getTitle());
         
-        //Thread.sleep(30000);
+        Thread.sleep(30000);
         //driver.findElement(By.partialLinkText("HP OmniBook")).click();
         
-        Thread.sleep(5000);
+        //Thread.sleep(5000);
         driver.quit();
     }
 }
